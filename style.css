@@ -1,0 +1,491 @@
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/arrow.ttf);unicode-range:U+2192;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+
+:root{
+  --white:#fff;--g50:#fafafa;--g300:#d9d9d9;--g400:#a1a1aa;--g450:#8e8e97;--line:#878787;--g600:#626262;--g700:#3f3f46;--g800:#252525;--g850:#1e1e1e;--g900:#18181b;
+  --brand:#e85d3d;--brand-card:#e96345;--ok:#12b112;
+  --serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --pad:max(20px,calc(50vw - 360px));--nav:64px;
+  --pace:1; /* autoplay: lower is faster, 0.5 is twice as fast */
+  --gap:clamp(12px,50svh + min(14vw,168px) - 475px,40px); /* one blank line between the groups of a frame; less on short screens, and sooner on narrow ones where text wraps more, so each frame still fits */
+  --beat:1.2s; /* one pace for the first screen: a tile changes every beat, a logo passes every 4 */
+  /* Spare height: 0 on a 700px tall screen, 324px on the 1024px Figma frame. Gaps grow with it so every frame fits. */
+  --r:clamp(0px,100svh - 700px,324px);
+  /* Pen marks, traced from the "Marker /" layers in Figma. They stretch to fit the words they sit on. */
+  --hl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 19' preserveAspectRatio='none'%3E%3Cpath fill='%23e85d3d' fill-opacity='.38' d='M1.6.4C9.4.3 17.3-.2 25.2.1s15.700 1.900 23.500 2.200 15.700-.2 23.600-.4 15.700-.7 23.500-.8 15.700.4 23.600.5 15.700.1 23.500 0 15.700-1 23.600-1.100S186 .5 190 .5l-1.600 18.700c-4-.2-15.700-1.200-23.600-1.300s-15.700.7-23.500.7-15.700-.6-23.600-.7-15.700-.2-23.500 0-15.700 1.100-23.600 1.200-15.700-.5-23.500-.8-15.700-1-23.600-1S3.900 18.200 0 18.300z'/%3E%3C/svg%3E");
+  --ul:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 307 6' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23e85d3d' stroke-width='2.75' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M2 4.500C94 1.500 200 4 305 1.500'/%3E%3C/svg%3E");
+  --ul2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 253 13' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.500' stroke-linecap='round' d='M0 5.100C10 4.400 33 1.900 60 1.100S128-.2 160 .1s85 2.300 90 3-37 .5-60 1-58 1-80 2-42 3.300-50 4'/%3E%3C/svg%3E");
+  --circ:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 264 64' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23e85d3d' stroke-width='2.250' stroke-linecap='round' vector-effect='non-scaling-stroke' d='M30 13C35 12 46 8 55 6s20-3 31-4 24-1 36-1 25 0 36 .3 23 1.500 34 3 20 3 29 5 16 4 22 6 11 6 14 9 4 4 3 7-4 6-8 9-9 5-17 7-17 4-27 5.500-21 3.500-32 4.500-23 2-35 2.500-25-.4-37-1-24-1-34-2.500-21-4-30-6-16-5-22-7-11-4-14-7-4-7-3-10 3-5 8-8 10-6 17-8 16-4 26-5.500S74 2.500 85 1.500 110 0 122 0s31 .7 37 .8'/%3E%3C/svg%3E");
+  --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 23 23'%3E%3Cpath fill='none' stroke='%23e85d3d' stroke-width='2.750' stroke-linecap='round' d='M0 11c1 1 3 9 6 7S17 3 19 0'/%3E%3C/svg%3E");
+  --cross:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 19 20'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.250' stroke-linecap='round' d='M0 1l14 14M15 0L0 16'/%3E%3C/svg%3E");
+  --play:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='28' fill='%231b1b1dd9'/%3E%3Cpath fill='%23fff' d='M22 17l18 11-18 11z'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+[hidden]{display:none!important}
+html{height:100%;-webkit-text-size-adjust:100%;background:var(--g850)}
+@media (prefers-reduced-motion:no-preference){main,.principles,.slides{scroll-behavior:smooth}}
+body{font:400 16px/1.268 "DM Sans",system-ui,sans-serif;font-variation-settings:"opsz" 14;color:var(--g300);height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,var(--g900) 1px,#0000 1px) -1px 0/65.450px 64px,linear-gradient(var(--g900) 1px,#0000 1px) 0 -1px/65.450px 64px,linear-gradient(#1b1b1d,#222224)}
+/* One frame per scroll: <main> is the scroller, so a phone's address bar cannot change the frame height. */
+main{flex:1;min-height:0;position:relative;overflow:hidden auto;overscroll-behavior:none;scroll-snap-type:y mandatory}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+ul{list-style:none;padding:0}
+:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:4px}
+.tapped :focus-visible{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;top:-100px;left:20px;z-index:20;background:var(--g50);color:var(--g800);padding:12px 20px;border-radius:99px}
+.skip:focus{top:12px}
+
+/* Type */
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--white);line-height:1}
+h1{font-size:clamp(56px,18.4vw,72px)}
+h1 em{color:var(--brand)}
+h2,.h2{font-size:36px}
+.h3{font-size:30px}
+.eyebrow{font:700 12px/1.268 var(--mono);color:var(--brand);display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.eyebrow::before{content:"";width:62px;height:3px;background:var(--brand);flex:none}
+.eyebrow i{font-weight:400}
+.label{font:700 14px/1.268 var(--mono);color:var(--g450)}
+.lead{font-size:20px;text-wrap:balance}
+.txt p+p{margin-top:20px}
+.txt b{font-weight:400;color:var(--white)}
+
+/* Pen marks */
+mark,.ul{background:var(--hl) 0 50%/100% 100% no-repeat;color:inherit;padding:0 2px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ul{background-image:var(--ul);background-position:0 100%;background-size:100% 6px;padding-bottom:4px}
+h1 .ul{background-image:var(--ul2);background-size:100% 13px}
+.circle{background:var(--ul) 0 100%/100% 6px no-repeat;padding-bottom:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (prefers-reduced-motion:no-preference){
+  .js :is(mark,.ul,.circle){transition:background-size .7s .15s ease-out}
+  .js mark:not(.drawn){background-size:0 100%}
+  .js .ul:not(.drawn),.js .circle:not(.drawn){background-size:0 6px}
+}
+
+/* Header and menu */
+.top{position:relative;z-index:10;flex:none;height:calc(var(--nav) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad) 0;display:flex;align-items:center;background:#1b1b1d}
+.top .home{margin-right:auto}
+.burger,.x,.close{margin-right:-10px}
+.x{display:none;width:44px;height:44px;background:var(--cross) center/19px no-repeat}
+.burger{width:44px;height:44px;display:grid;place-content:center;gap:9px}
+.burger::before,.burger::after{content:"";width:24px;height:2px;background:var(--white)}
+#menu{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:env(safe-area-inset-top) var(--pad) 0;background:#1a1a1c;color:var(--white)}
+#menu .bar{height:var(--nav);display:flex;align-items:center;justify-content:space-between}
+#menu a:not(.home){display:block;font:72px/1 var(--serif);padding:16px 0}
+#menu .close{width:44px;height:44px;background:var(--cross) center/19px no-repeat}
+#menu ul{margin-top:64px}
+#menu:focus{outline:0}
+#menu .links{display:flex;gap:12px;margin:32px 0 0 -12px}
+#menu a.ico{width:44px;height:44px;display:grid;place-content:center;padding:0}
+#menu .ico svg{width:28px;height:28px}
+@media (hover:hover){#menu a:hover{color:var(--brand-card)}}
+@media (min-width:568px) and (max-height:520px){#menu ul{display:flex;gap:32px;margin-top:24px}} /* a phone on its side */
+
+/* Autoplay switch: the knob shows play when off, pause when on. The ring around it closes once per section; in a case study it has 4 parts, one per case study */
+.auto{display:none;width:60px;height:44px;margin-right:6px;place-content:center}
+.js .auto{display:grid}
+.auto svg,.auto::after{grid-area:1/1}
+.auto svg{display:none;position:relative;z-index:1;stroke:var(--white)}
+.auto[aria-checked=true] svg{display:block}
+.auto .todo{stroke-opacity:.3}
+.auto .lap{stroke-dasharray:1;stroke-dashoffset:1}
+.auto .cuts{display:none;stroke:var(--brand);stroke-dasharray:.06 .19;stroke-dashoffset:.03}
+.auto.split .cuts{display:inline}
+.auto::after{content:"";width:48px;height:26px;border-radius:99px;border:1px solid var(--g450);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23fff'/%3E%3Cpath d='M7.5 5.5v9l7-4.5z' fill='%231b1b1d'/%3E%3C/svg%3E") 2px 50%/20px no-repeat;transition:background-position .2s}
+.auto[aria-checked=true]::after{background-color:var(--brand);border-color:var(--brand);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='7.5' fill='%23fff'/%3E%3Cpath d='M6.5 6h2.5v8H6.5zM11 6h2.5v8H11z' fill='%231b1b1d'/%3E%3C/svg%3E");background-position:24px 50%}
+
+/* Page dots */
+.dots{display:none;position:fixed;right:20px;top:50%;translate:0 -50%;z-index:5}
+.dots a{display:grid;place-content:center;width:26px;height:26px}
+.dots a::before{content:"";width:10px;height:10px;border-radius:50%;border:1px solid var(--g450)}
+.dots a[aria-current]::before{background:var(--brand);border-color:var(--brand)}
+
+/* Sections, buttons */
+main>section{padding:16px var(--pad);position:relative;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.head{display:grid;gap:32px;margin-bottom:48px}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 20px;border-radius:99px;border:1px solid var(--g700);color:var(--white)}
+.btn svg{width:16px;height:16px;flex:none;pointer-events:none} /* Cal.com ignores taps that land on a drawing */
+.btn.main{background:var(--g50);border-color:var(--g50);color:var(--g800)}
+.btn:hover{border-color:var(--g450)}
+.btn.main:hover{background:var(--white)}
+.btns{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+
+/* Hero */
+.hero{display:grid;gap:56px}
+.sub{font:clamp(22px,7.500vw,30px)/1.268 var(--serif);color:var(--white);margin-top:20px}
+.sub span{color:var(--g400)}
+.stats{margin:var(--gap) auto 0;display:grid;gap:6px}
+.bul li{position:relative;padding-left:29px}
+.bul li::before{content:"";position:absolute;left:0;top:.63em;translate:0 -50%;width:9px;height:9px;border-radius:50%;background:var(--g600)}
+.clients{margin-inline:calc(-1*var(--pad));text-align:center;overflow:hidden}
+.clients p{font:12px/1.268 var(--mono);color:var(--g450)}
+.clients-track{width:5256px;height:57px;margin-top:20px;background:url(img/clients.svg) 0 0/1752px 57px repeat-x;animation:slide calc(var(--beat)*48) linear infinite}
+@keyframes slide{to{transform:translateX(-1752px)}}
+@media (prefers-reduced-motion:reduce){.clients-track{animation:none}}
+
+/* Arrow to the next frame. Its tap area already leaves 12px of the gap above it. */
+.next-frame{display:grid;width:48px;height:48px;margin:calc(var(--gap) - 12px) auto 0;place-content:center;color:var(--white)}
+.next-frame svg{width:28px;height:28px}
+@media (prefers-reduced-motion:no-preference){.next-frame svg{animation:nod calc(var(--beat)*2) ease-in-out infinite}}
+@keyframes nod{50%{transform:translateY(6px)}}
+
+/* Career */
+.job{border:1px solid var(--g700);border-radius:16px;background:var(--g800);margin-bottom:8px;padding:0 20px}
+.job{scroll-margin-block:16px}
+.job h3{font:inherit}
+.job button{width:100%;min-height:62px;display:flex;align-items:center;gap:16px;color:var(--g450)}
+.job button img{margin-right:auto}
+.job button::after{content:"";width:8px;height:8px;border:solid var(--g300);border-width:0 1.500px 1.500px 0;rotate:45deg;translate:0 -2px;margin:0 5px 0 0;flex:none}
+.job button[aria-expanded=true]::after{rotate:225deg;translate:0 2px}
+.job button:disabled{cursor:default}
+.job h3:has([aria-expanded=false])+div{display:none}
+.job>div{padding:12px 0 20px;display:grid;gap:24px}
+.roles{display:grid;gap:16px}
+.roles .label{margin-bottom:8px}
+.roles p+p{margin-top:2px}
+.roles p+.when{margin-top:4px}
+.when,.foot{color:var(--g450)}
+.job .label+p{margin-top:8px}
+.foot{font-style:italic}
+
+/* Every frame except the case studies sits in the middle of the screen */
+main>section:not(.case){display:flex;flex-direction:column;justify-content:center;text-align:center;isolation:isolate}
+main>section:not(.case) .eyebrow{align-items:center;justify-content:center}
+main>section:not(.case) .btns{justify-content:center}
+main>section:not(.case) :is(.eyebrow,.head,.why){margin-bottom:var(--gap)}
+.stats,.why{width:fit-content;text-align:left}
+.job,.card{text-align:left}
+.hero>div:first-child{margin:auto}
+main>.hero{padding-block:0 4px}
+
+/* First screen: photos seen through scattered tiles of the background grid (placed and changed by script.js). They fade out towards the
+   words, so the page's own grey and its grid lines show there. The words sit 48 to 54px above the middle at every size. */
+.shots{position:absolute;inset:0;z-index:-1;overflow:hidden;mask:radial-gradient(ellipse 74vw 370px at 50% calc(50% - 52px),#0000 52%,#0008 78%,#000)}
+.shots i{position:absolute;width:64.450px;height:63px;opacity:var(--o);filter:brightness(.8);transition:opacity var(--beat) ease-in-out}
+.shots .off{opacity:0}
+/* Dot and line fade on their own: fading them as one group nearly doubled the work of the first screen */
+.shots b{position:absolute;height:5px;margin-top:-2.5px;transform-origin:0 50%}
+.shots b::before,.shots b::after{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:radial-gradient(circle,var(--brand) 2px,#0000 2.5px);animation:join calc(var(--beat)*3) ease-in-out both}
+.shots b::before{inset:2px 0 2px 4.5px;width:auto;background:var(--brand);transform-origin:0;animation:join calc(var(--beat)*3) ease-in-out both,reach var(--beat) ease-in-out both}
+@keyframes join{0%,100%{opacity:0}30%,60%{opacity:.5}}
+@keyframes reach{from{transform:scaleX(0)}}
+
+/* Philosophies: the list is a sideways scroller, the shape floats above it and lets swipes through */
+.craft{--h:clamp(150px,100svh - 490px,230px);position:relative;margin:var(--gap) calc(-1*var(--pad)) 0}
+.principles{display:flex;overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;margin-bottom:-6px} /* room for the pen stroke under a last line */
+.principles::-webkit-scrollbar{display:none}
+.principles li{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(var(--h) + 24px) var(--pad) 0}
+.principles li>*{max-width:560px;margin-inline:auto}
+.principles .co{font:700 14px/18px var(--mono);color:var(--brand-card)}
+.principles h3{font-size:30px;margin-block:8px 12px;text-wrap:balance}
+.principles button{text-align:inherit;padding-block:8px;margin-block:-8px} /* at least 44px to tap, without moving anything */
+.principles p:last-child{font-size:18px;text-wrap:pretty}
+.shape{position:absolute;inset:0 0 auto;height:var(--h);display:grid;place-items:center;pointer-events:none}
+.shape>div{position:relative;width:min(100%,var(--h)*680/410);aspect-ratio:680/410}
+.shape>div>*{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
+.shape .ring{inset:2.680% auto auto -3.970%;width:108.240%;max-width:none;height:auto}
+.ring2{fill:none;stroke:var(--g400);stroke-width:5}.lens{fill:var(--g400)}.twin{fill:var(--g700)}
+.steps{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.steps button{width:44px;height:44px;display:grid;align-content:center}
+.steps button::before{content:"";height:2px;background:var(--g700)}
+.steps button:hover::before{background:var(--g450)}
+.steps button[aria-current]::before{background:var(--brand)}
+
+/* Cards */
+.cards{display:grid;gap:16px}
+.card{position:relative;border:2px solid var(--g700);border-radius:16px;background:var(--g800);display:flex;flex-direction:column;color:var(--g450)}
+.card>div:first-child{padding:10px 10px 16px;flex:1}
+.card .co{font:700 14px/32px var(--mono);color:var(--brand-card);display:flex;justify-content:space-between}
+.card .co svg{width:32px;height:32px;padding:7px;border:1px solid var(--g700);border-radius:50%;color:var(--g450)}
+.card h3{font-size:24px;text-wrap:balance;color:var(--g400);margin:24px 0}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+a.card:hover,.card:has(h3 a:hover){border-color:var(--g450)}
+.card:hover h3{color:var(--white)}
+.card .stat{border-top:1px solid var(--g700);padding:8px 10px;min-height:86px;display:grid;grid-template-columns:179fr 165fr}
+.card .num{font:30px/1 var(--serif);color:var(--g400);margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;align-content:start}
+.tags li{font:700 12px/15px var(--mono);background:var(--g850);border-radius:99px;padding:3px 8px;white-space:nowrap}
+.soon{border-style:dashed;background:#18181b80;align-items:center;justify-content:center;min-height:240px;text-align:center}
+.soon svg{width:34px;height:34px;color:var(--g50);margin-bottom:8px}
+.soon h3{color:var(--white);margin:4px 0 32px}
+
+/* Case studies */
+main>.case{padding:0;display:flex;flex-direction:column}
+.slide{position:relative;padding:24px var(--pad) 64px}
+/* A full window, opened by its #address so the Back button closes it. Slides sit side by side; each scrolls up and down by itself. */
+.js .case:not(.open){display:none}
+.js .case.open{position:fixed;inset:calc(var(--nav) + env(safe-area-inset-top)) 0 0;z-index:9;min-height:0;background:var(--g850)}
+.js .slides{flex:1;min-height:0;display:flex;overflow:auto hidden;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.js .slides::-webkit-scrollbar{display:none}
+.js .slide{flex:0 0 100%;overflow:hidden auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always}
+body:has(.case.open) .burger{display:none}
+body:has(.case.open) .x{display:block}
+.slide .h2{font-family:var(--serif);color:var(--white);line-height:1}
+.body{display:grid;gap:48px;margin-top:48px}
+.tbl h3{font-size:30px;margin-bottom:24px}
+.tbl{margin-top:16px}
+.meta{display:grid;gap:32px;align-content:start}
+.meta p+p{margin-top:8px}
+.media{display:grid;gap:16px}
+.media>img{width:100%;height:auto}
+/* Case study pictures. Phones show them whole. From 640px the layout decides the size of the frame: a picture fills it, .tl keeps its top left corner in view, .all stays whole */
+.pic{position:relative;overflow:hidden;background:#1c1c1e}.paper{background:#fff}
+.pic img{display:block;width:100%;height:auto}
+.pic video,.play{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{border:0;background:var(--play) center/56px no-repeat;cursor:pointer;outline-offset:-6px}.play[aria-pressed=true]{background-size:0}
+.media .board{height:350px;object-fit:none;object-position:-530px -122px}
+.pager{order:9;padding:0 calc(var(--pad) - 14px) env(safe-area-inset-bottom);background:#1b1b1dee;border-top:1px solid var(--g800);display:flex;align-items:center;gap:12px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;flex:1;order:1}
+.bars i{height:2px;background:linear-gradient(var(--brand),var(--brand)) 0/0 100% no-repeat var(--g700)}
+.bars .on,.bars i:has(~.on){background-size:100% 100%}
+/* Bars before the current one stay full only during autoplay, when the current one fills as a countdown */
+:root:not(:has(.auto[aria-checked=true])) .bars i:has(~.on),:has(.auto[aria-checked=true]) .bars .on{background-size:0 100%}
+.count{font-size:16px;order:2}
+.next{order:3}
+.pager button{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;color:var(--g300)}
+.pager button svg{width:18px;height:18px}
+.pager button:hover{color:var(--white);border-color:var(--white)}
+.pager button:disabled{opacity:.25;cursor:default}
+.prev svg{rotate:180deg}
+
+/* Tables: cards on phones, a real table from 640px */
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font:700 14px/1.268 var(--mono);color:var(--g450);vertical-align:top}
+td{padding:0;vertical-align:top}
+.yes::after,.no::after{content:"";display:inline-block;width:23px;height:22px;margin:-6px 0 -4px 6px;background:var(--tick) center/contain no-repeat}
+.no::after{width:19px;height:20px;background-image:var(--cross)}
+td i{display:none}
+@media (max-width:639px){
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody{display:block}
+  tbody{display:grid;gap:16px}
+  tr{display:grid;gap:16px;border:1px solid var(--g700);border-radius:16px;background:var(--g800);padding:20px}
+  thead tr{display:block}
+  tbody th{color:var(--brand-card)}
+  td{display:block}
+  td::before{content:attr(data-label);display:inline-block;font:700 12px/1.268 var(--mono);color:var(--g450);margin-bottom:4px}
+  td .v{display:block}
+  td i{display:inline-block;width:17px;height:16px;margin:0 0 -3px 6px;background:var(--tick) center/contain no-repeat}
+  td.mark-no i{width:14px;height:14px;margin-bottom:-2px;background-image:var(--cross)}
+  tbody br{display:none}
+}
+
+/* Principles, testimonials, contact */
+/* All four quotes share one spot, so the tabs below stay put when the quote changes */
+.panel{grid-area:1/1;display:grid;gap:12px;align-content:center;justify-items:center}
+.panel[hidden]{display:grid!important;visibility:hidden}
+.panel blockquote{display:contents}
+.testi img{order:1;border-radius:16px;background:var(--g850)}
+blockquote p{font:30px/1.268 var(--serif);color:var(--white)}
+.who{order:2}
+.who b{color:var(--white);display:block}
+.who span{font:12px/1.268 var(--mono);color:var(--g400);display:block;margin-top:4px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;margin:48px 0}
+.tabs button{align-items:center;text-align:center;border-top:2px solid var(--g700);padding-top:16px;color:var(--g400);min-height:64px;display:flex;flex-direction:column}
+.tabs b{font:700 14px/1.268 var(--mono);display:block;margin-bottom:8px}
+.tabs button:hover{color:var(--white)}
+.tabs [aria-selected=true]{border-color:var(--brand);color:var(--g300)}
+.tabs [aria-selected=true] b{color:var(--white)}
+.contact .btn{align-self:center;padding:0 28px}
+.testi.body{margin-top:var(--gap);gap:var(--gap)}
+.avail{justify-self:center;display:flex;align-items:center;gap:16px;border:1px solid var(--g700);border-radius:99px;padding:15px 20px;color:var(--ok)}
+.avail::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.why{font-size:24px;display:grid;gap:16px;margin-inline:auto}
+#toast{position:fixed;left:50%;bottom:104px;translate:-50% 0;z-index:15;background:var(--g50);color:var(--g800);border-radius:99px;padding:12px 20px;width:max-content;max-width:calc(100vw - 40px)}
+#toast:empty{display:none}
+
+@media (min-width:640px){
+  .shots{mask-image:radial-gradient(circle 400px at 50% calc(50% - 52px),#0000 60%,#0008 80%,#000)}
+  .btns{flex-direction:row;flex-wrap:wrap}
+  .cards{grid-template-columns:1fr 1fr}
+  .tabs{grid-template-columns:repeat(4,1fr)}
+  .pic{min-height:360px}.qua1 .pic{min-height:640px}
+  .pic img{position:absolute;inset:0;height:100%;object-fit:cover}.tl img{object-position:0 0}.all img{object-fit:contain}
+  .body .media:has(>:nth-child(2)){grid-template-columns:1fr 1fr}
+  .media .board{height:auto;object-fit:cover;object-position:0 0}
+  thead th{padding-bottom:16px}
+  tbody th,tbody td{padding:20px 12px 20px 0}
+  tbody td:last-child{padding-right:0}
+  tr{border-bottom:1px solid var(--line)}
+}
+
+/* Desktop: the 1440 Figma frames */
+@media (max-width:999px){
+  :root{--gap:clamp(20px,100svh - 648px,40px)}
+  h1{font-size:clamp(48px,min(18.4vw,8.500svh),72px)}
+  .eyebrow{margin-bottom:10px}
+  .head{gap:12px}
+  main>section:not(.case,.contact) .lead{font-size:18px}
+  h2{text-wrap:balance}
+  main>.hero{gap:12px}
+  .clients-track{margin-top:8px}
+  .sub{font-size:clamp(16px,5.200vw,30px);margin-top:12px}
+  .stats{gap:4px}
+  .job button{min-height:56px}
+  /* With a job open the list scrolls inside its own frame, so a swipe cannot run on into the next section */
+  #about:has([aria-expanded=true]){height:100%;justify-content:flex-start;overflow-y:auto}
+  #about:has([aria-expanded=true]) .head{margin-top:auto}#about:has([aria-expanded=true]) .jobs{margin-bottom:auto}
+  blockquote p{font-size:clamp(22px,3.400svh,30px)}
+  .testi img{width:64px;height:64px}
+  .tabs{margin:0;gap:12px 16px}
+  .tabs button{padding-top:10px;min-height:56px}.tabs b{margin-bottom:4px}
+  .why{font-size:20px;gap:12px}
+}
+@media (max-width:639px){
+  .craft{--h:clamp(150px,100svh - 460px - 2*var(--gap),230px)}
+  blockquote p{font-size:clamp(22px,3.100svh,30px)}
+  .cards{gap:8px}
+  .card:has(.stat){flex-direction:row;padding:8px 12px}
+  .card:has(.stat)>div:first-child{padding:0}
+  .card:has(.stat)>div:first-child>p:last-child,.card .stat :is(.label,.tags),.card:has(.stat) .co svg{display:none}
+  .card:has(.stat) .co{line-height:18px}
+  .card:has(.stat) h3{font-size:20px;margin:4px 0 0;text-wrap:wrap}
+  .card .stat{border:0;padding:0 0 0 12px;min-height:0;display:flex;align-items:center}
+  .card .num{margin:0;color:var(--white)}
+}
+
+/* Desktop and tablets on their side: the 1440 Figma frames */
+@media (min-width:1000px){
+  :root{--pad:max(48px,min(26vw - 254px,120px),50vw - 600px)}
+  main>section{padding-block:calc(16px + .04*var(--r))}
+  .js .case.open{background:none}
+  body:has(.case.open) :is(.dots,main>section:not(.open)){visibility:hidden} /* the page's grid shows behind the slides */
+  .dots{display:block}
+  .case :is(h2,.h2,.tbl h3){margin-left:-3px}
+  .head{gap:12px;justify-items:center}
+  .head .lead{max-width:900px}
+  .btns{gap:24px}
+
+  main>.hero{gap:0}
+  .clients p{margin-top:12px}
+
+  .jobs{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,auto);column-gap:20px;text-align:left}
+  .job{display:grid;grid-row:1/5;grid-template-rows:subgrid;background:none;border:0;padding:0;margin:0;order:var(--o)}
+  .job h3{height:56px;display:flex;align-items:end;padding-bottom:16px;position:relative}
+  .job h3::after{content:"";position:absolute;bottom:0;left:0;width:calc(100% + 20px);border-bottom:1px dashed var(--g700)}
+  .job:first-child h3::after{width:100%}
+  .job button{min-height:0}.job button::after,.job button .when{display:none}
+  .job h3+div{display:contents!important}
+  .roles{padding-top:calc(16px + .05*var(--r));align-content:start}
+  .key{padding-top:calc(16px + .1*var(--r))}.key p+p{margin-top:12px}
+  .foot{padding:16px 0 0}
+
+  .cards{gap:calc(20px + .06*var(--r)) 48px}
+  .cards .stat{min-height:0}
+  .card h3{margin:calc(8px + .05*var(--r)) 0}
+
+  .slide{padding-top:35px;display:flex;flex-direction:column}
+  .slide::before,.slide::after{content:"";position:absolute;top:191px;bottom:82px;width:min(64px,var(--pad) - 8px);pointer-events:none}
+  .slide:not(:last-child)::after{right:0;border-radius:17px 0 0 17px;background:linear-gradient(90deg,#8787870f,#87878700)}
+  .slide:not(.first)::before{left:0;border-radius:0 17px 17px 0;background:linear-gradient(270deg,#8787870f,#87878700)}
+  .slide .h2{max-width:900px}
+
+  .body{--mt:80px;flex:1 0 auto;min-height:600px;gap:0 64px;margin-top:var(--mt);grid-template:"txt media" auto "btm media" 1fr/600fr 536fr}
+  .txt{grid-area:txt}.media{grid-area:media}.btm{grid-area:btm;margin:0}.end{align-self:end}
+  .body .media,.body .media:has(>:nth-child(2)){grid-template-columns:1fr;grid-auto-rows:1fr}
+  .body .pic{min-height:0}
+  .txt{max-width:583px}
+  .meta{gap:48px;margin-top:80px}
+  .tbl{margin-top:64px}
+  .tbl.first{margin-top:0}
+  .circle{position:relative;display:inline-block;background:none!important;padding:0}
+  .circle::after{content:"";position:absolute;inset:-11px -19px -10px -20px;background:var(--circ) 0 0/100% 100% no-repeat}
+  table{table-layout:fixed}
+  .low{--mt:128px}
+  .flip{grid-template:"media txt" auto "media btm" 1fr/536fr 600fr}
+  .tblfirst{grid-template:"btm media" 1fr "txt media" auto/600fr 536fr}
+  .band{--mt:48px;row-gap:48px;grid-template:"media media" 1fr "txt btm" auto/536fr 600fr}
+  .band .btm{margin-top:0}
+
+  .ge1{grid-template:"txt btm" auto "media media" 1fr/583fr 478fr;column-gap:139px;row-gap:64px;margin-top:128px}
+  .ge1 .btm{margin:0;gap:64px}
+  .ge1 .media.media{grid-template-columns:repeat(3,1fr)}
+  .ge3{margin-top:96px}
+  .ge4{--mt:96px;position:relative;grid-template:"photo txt" auto "photo board" 1fr "btm board" auto/475fr 677fr;column-gap:48px}
+  .ge4 .media{display:contents}
+  .ge4 .txt{padding:calc(.099*var(--r)) 27px calc(24px + .124*var(--r)) 80px;max-width:none}
+  .ge4 img{position:absolute;inset:0 auto auto 0;max-height:100%;object-fit:cover;grid-area:photo}.ge4 .board{grid-area:board} /* out of the flow: the pictures take the height that is left, up to their own */
+  .oppo2 .media.media{grid-template-columns:1fr 1fr}
+  .oppo3{grid-template:"media txt" auto "media btm" auto "media more" 1fr/536fr 600fr}
+  .oppo3 .media.media{grid-template-rows:302fr 383fr}
+  .oppo3 .tbl{margin-top:48px}
+  .more{grid-area:more;margin-top:64px;max-width:583px}
+  .tata2 .media.media{grid-template-columns:469fr 715fr;height:264px}
+  .tata2 .media>img{height:264px;object-fit:cover}
+  .tata2{grid-template-rows:auto 1fr}
+  .tata3{grid-template-rows:auto 1fr}
+  .tata3 .media.media{grid-template-columns:repeat(3,1fr);gap:24px}
+  .tata4 .media.media{grid-template-columns:1fr 1fr}
+  .bleed{grid-template-columns:536fr 536fr}
+  .bleed .media{margin:0 calc(65px - var(--pad)) calc(-1*var(--low,64px)) 0}
+  .bleed .tbl{margin-top:48px}.bleed .tbl.first{margin:0 0 48px}
+  .qua1{margin-top:44px}
+  .qua2 .media.media{grid-template:485fr 264fr/1fr 1fr}
+  .qua2 .pic:first-child{grid-column:1/-1}
+  .qua3{grid-template:"btm media" auto "txt media" 1fr/536fr 536fr}
+  .qua3 .media.media{grid-template-rows:264fr 485fr}
+
+  /* The last slide fits the window, so Let's Talk always shows: the gaps shrink first and the pictures take the height that is left */
+  .slide:last-child{--low:calc(24px + .124*var(--r));padding-bottom:var(--low)}
+  .slide:last-child .body{flex-basis:0;min-height:auto;margin-top:min(var(--mt),24px + .33*var(--r))}
+  .tata4{row-gap:min(48px,24px + .33*var(--r))}
+  .cta{padding-top:24px}
+
+  #menu a:not(.home,.ico){font-size:clamp(72px,10svh,120px)}
+
+  /* Philosophies: the shape on the left, the three headlines on the right; the one in focus opens its text */
+  .craft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(40px,5vw,72px);align-items:center;width:100%;margin-inline:0;text-align:left}
+  .shape{position:static;order:-1;height:auto}.shape>div{width:100%}
+  .steps{display:none}
+  .principles{display:grid;align-content:center;min-height:clamp(330px,52svh,470px);overflow:visible;padding:0;margin:0}
+  .principles li{scroll-snap-align:none;position:relative;display:grid;grid-template:auto 1fr/44px 1fr;align-items:baseline;border-top:1px solid var(--g700);padding:clamp(14px,2.4svh,28px) 0}
+  .principles li:last-child{border-bottom:1px solid var(--g700)}
+  .principles li>*{max-width:none;margin:0}
+  .principles h3{font-size:clamp(30px,2svh + 20px,40px)}
+  .principles button{display:block} /* so the number lines up with a headline's first line */
+  .principles button::after{content:"";position:absolute;inset:0}.principles [aria-current]::after{display:none} /* a closed one opens from anywhere in its row */
+  .principles p:last-child{grid-column:2;align-self:stretch;min-height:0;overflow:hidden;padding:12px 2px 6px;margin-inline:-2px;font-size:clamp(16px,.9svh + 11px,20px)}
+  .js .principles li:not(:has([aria-current])){grid-template-rows:auto 0fr}
+  .js .principles li:not(:has([aria-current])) :is(.co,h3){color:var(--g450)}
+  .js .principles li:not(:has([aria-current])) p:last-child{opacity:0;padding-block:0}
+  .testi.body{display:grid;grid-template:none;flex:none;min-height:0}
+  .panel{gap:20px}
+  blockquote p{max-width:920px;font-size:clamp(28px,4svh,40px)}
+  .tabs{margin:0}
+  .contact h2{max-width:798px}
+  .why{gap:8px}
+}
+/* Narrower table columns: keep the pen circle and the long row names off the words beside them */
+@media (min-width:1000px) and (max-width:1439px){.circle::after{inset-inline:-10px}}
+@media (min-width:1000px) and (max-width:1179px){th{font-size:12px}}
+/* All three philosophies take three lines, so the list never shifts when another one opens. 28.7 fits today's wording: measure again when a text changes */
+@media (min-width:1100px){.principles{container-type:inline-size}.principles p:last-child{font-size:max(16px,min(.9svh + 11px,(100cqi - 44px)/28.7))}}
+@media (min-width:1000px) and (prefers-reduced-motion:no-preference){
+  .principles li,.principles li>*{transition:.5s ease;transition-property:grid-template-rows,color,opacity,padding}
+  .js .circle::after{transition:clip-path .7s .15s ease-out}
+  .js .circle:not(.drawn)::after{clip-path:inset(0 100% 0 0)}
+}
+
+/* Short, wide screens: small laptops and tablets on their side */
+@media (min-width:1000px) and (max-height:784px),(min-width:1000px) and (max-width:1439px) and (max-height:909px){
+  main>section:not(.case){padding-block:6px}
+  .head{gap:6px}
+  .head .lead{font-size:18px}
+  .cards{row-gap:12px}
+  .card>div:first-child{padding-block:6px 8px}.card .stat{padding-block:4px}
+  .cards .co{line-height:28px}.cards .co svg{width:28px;height:28px}
+  .cards h3{margin:4px 0}
+  .job h3{height:44px;padding-bottom:12px}
+  .roles,.key{padding-top:8px}.foot{padding-top:8px}.roles{gap:8px}
+}
+/* Small phones */
+@media (max-width:389px){
+  main>section{padding-block:10px 6px}
+}
